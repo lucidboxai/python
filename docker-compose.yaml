@@ -5,13 +5,13 @@ services:
     build:
       context: ./build
       args:
-        IMAGE_BASE: ${IMAGE_BASE:-ghcr.io/ai-dock/base-image:v2-cuda-11.8.0-runtime-22.04}
-        PYTHON_VERSION: ${PYTHON_VERSION:-all}
+        IMAGE_BASE: ${IMAGE_BASE:-ghcr.io/lucidboxai/base-image:v2-cuda-12.6.3-cudnn-runtime-24.04}
+        PYTHON_VERSION: ${PYTHON_VERSION:-3.12}
         PYTHON_VENV_NAME: ${PYTHON_VENV_NAME:-python_312}
       tags:
-        - "ghcr.io/ai-dock/python:${IMAGE_TAG:-all-v2-cuda-11.8.0-runtime-22.04}"
-        
-    image: ghcr.io/ai-dock/python:${IMAGE_TAG:-all-v2-cuda-11.8.0-runtime-22.04}
+        - "ghcr.io/lucidboxai/python:${IMAGE_TAG:-3.12-v2-cuda-12.6.3-cudnn-runtime-24.04}"
+
+    image: ghcr.io/lucidboxai/python:${IMAGE_TAG:-3.12-v2-cuda-12.6.3-cudnn-runtime-24.04}
     
     ## For Nvidia GPU's - You probably want to uncomment this
     #deploy:

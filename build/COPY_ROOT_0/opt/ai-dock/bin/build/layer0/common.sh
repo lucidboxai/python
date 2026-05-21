@@ -38,11 +38,12 @@ build_common_install_python() {
 }
 
 build_common_install_jupyter() {
+    # Jupyter runs in its own venv on Python 3.12 (Ubuntu 24.04 native).
     $APT_INSTALL \
-        python3.10-full \
-        python3.10-dev \
-        python3.10-venv
-    python3.10 -m venv "$JUPYTER_VENV"
+        python3.12-full \
+        python3.12-dev \
+        python3.12-venv
+    python3.12 -m venv "$JUPYTER_VENV"
     nvm use default
     "$JUPYTER_VENV_PIP" install --no-cache-dir \
         jupyterlab \
