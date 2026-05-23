@@ -86,12 +86,21 @@ function start() {
 
     source "$JUPYTER_VENV/bin/activate"
     nvm use default
+    # Auth model: Caddy at the outside boundary enforces HTTP basic auth
+    # (WEB_USER / WEB_PASSWORD). Jupyter binds to 127.0.0.1 and additionally
+    # accepts WEB_TOKEN as ServerApp.token — defense-in-depth in case Caddy
+    # is bypassed (e.g. a RunPod template that publishes the Jupyter port
+    # directly, a forgotten port-forward, or a future Caddy misconfig).
+    # WEB_TOKEN is set by base-image init.sh: from OPEN_BUTTON_TOKEN on
+    # RunPod/Vast, otherwise a fresh random 32-char string. Operators who
+    # want Jupyter open with no token can override by setting WEB_TOKEN=""
+    # in their environment.
     jupyter "$JUPYTER_MODE" \
         --allow-root \
         --ip=127.0.0.1 \
         --port=$LISTEN_PORT \
         --no-browser \
-        --ServerApp.token='' \
+        --ServerApp.token="${WEB_TOKEN:-}" \
         --ServerApp.password='' \
         --ServerApp.trust_xheaders=True \
         --ServerApp.disable_check_xsrf=False \
