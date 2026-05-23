@@ -46,8 +46,8 @@ build_common_install_jupyter() {
     python3.12 -m venv "$JUPYTER_VENV"
     nvm use default
     "$JUPYTER_VENV_PIP" install --no-cache-dir \
-        jupyterlab \
-        notebook
+        jupyterlab>=4.2 \
+        notebook>=7.2
     
     printf "Removing default ipython kernel...\n"
     rm -rf "$JUPYTER_VENV/share/jupyter/kernels/python3"
