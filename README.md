@@ -3,11 +3,10 @@
 # AI-Dock + Python
 
 > [!IMPORTANT]
-> **Modified version.** This repository is a fork of
-> [ai-dock/python](https://github.com/ai-dock/python) by Robert Ballantyne (AI-Dock), modified by
-> lucidboxai. It is not the original, unmodified software — please report issues with these
-> changes here, not upstream. See [NOTICE.md](NOTICE.md) for a summary of the modifications
-> and [LICENSE.md](LICENSE.md) for licence terms.
+> **This is a modified fork.** Based on [ai-dock/python](https://github.com/ai-dock/python) by Robert
+> Ballantyne (AI-Dock), with changes by lucidboxai. Please report anything broken here rather
+> than upstream. See [NOTICE.md](NOTICE.md) for what differs and [LICENSE.md](LICENSE.md) for
+> licence terms.
 
 Run python in a cloud-first AI-Dock container. Nothing is added to the installed python environment(s) - You'll have python & pip.
 

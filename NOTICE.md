@@ -1,27 +1,23 @@
 ## Modification Notice
 
-**This is a modified version of the original software.**
+This repository is a modified fork of [ai-dock/python](https://github.com/ai-dock/python), created by
+Robert Ballantyne, trading as AI-Dock.
 
-This repository is a fork of [ai-dock/python](https://github.com/ai-dock/python), authored by
-Robert Ballantyne, trading as AI-Dock. It has been modified by lucidboxai and is **not** the
-original, unmodified work. Please raise any issue arising from these changes here rather than
-with the upstream project.
+The code here has been changed from the original and this is not the upstream project. If
+something in this fork misbehaves, please raise it here rather than with upstream.
 
-This notice is provided in accordance with clause 5 of [LICENSE.md](LICENSE.md).
-
-In summary, the modifications cover:
+What differs from the original, in summary:
 
 - Modernization to Ubuntu 24.04, Python 3.12 (native, no PPA) and CUDA 12.6.3
-- The image now builds `FROM` the modified base image published by this fork rather than the
+- The image builds `FROM` the modified base image published by this fork rather than the
   original upstream base
 - Floor pins for `jupyterlab` and `notebook` in the jupyter virtual environment
-- Jupyter is started with its server token wired to the container's existing web token, so the
+- Jupyter starts with its server token wired to the container's existing web token, so the
   bundled reverse proxy is not the only thing standing in front of it
 - CI workflow changes specific to this fork's container registry and build targets — see the
   `INFRA-*` commits
 
-The complete corresponding source for every modification is public in this repository's git
-history. To review the full diff against the original:
+To review the complete diff against the original:
 
 ```
 git remote add upstream https://github.com/ai-dock/python.git
@@ -29,7 +25,7 @@ git fetch upstream
 git log --patch upstream/main..main
 ```
 
-All original copyright, licence and attribution notices are preserved unaltered below and in
+The original author's notice follows below, unaltered. Licence terms are in
 [LICENSE.md](LICENSE.md).
 
 ---
